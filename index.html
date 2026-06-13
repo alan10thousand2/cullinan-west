@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>匯璽 Cullinan West | 南昌站上蓋物業全面資訊</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          "Roboto",
+          "Noto Sans",
+          system-ui,
+          -apple-system,
+          "Helvetica Neue",
+          sans-serif;
+        background-color: #f1f5f9;
+        color: #0f172a;
+        line-height: 1.5;
+      }
+
+      /* 主佈局：側邊欄 + 內容區 */
+      .app-container {
+        display: flex;
+        flex-wrap: wrap;
+        min-height: 100vh;
+      }
+
+      /* ASIDE 選單區 */
+      aside {
+        width: 280px;
+        background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+        color: #e2e8f0;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 10;
+      }
+
+      .logo-area {
+        padding: 2rem 1.5rem 1rem 1.5rem;
+        border-bottom: 1px solid #334155;
+        margin-bottom: 1rem;
+      }
+
+      .logo-area h2 {
+        font-weight: 600;
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+        background: linear-gradient(135deg, #f9d976, #f39f86);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .logo-area p {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        margin-top: 0.3rem;
+      }
+
+      .menu {
+        list-style: none;
+        padding: 0 1rem 2rem 1rem;
+      }
+
+      .menu li {
+        margin-bottom: 0.25rem;
+      }
+
+      .menu button {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #cbd5e1;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .menu button:hover {
+        background-color: #334155;
+        color: white;
+        transform: translateX(4px);
+      }
+
+      .menu button.active {
+        background: linear-gradient(95deg, #3b82f6, #2563eb);
+        color: white;
+        box-shadow: 0 6px 12px -6px rgba(59, 130, 246, 0.4);
+      }
+
+      /* 主內容區 */
+      main {
+        flex: 1;
+        background: #f8fafc;
+        padding: 2rem 2rem 3rem 2rem;
+        overflow-x: auto;
+      }
+
+      /* 內容卡片樣式 */
+      .content-card {
+        background: white;
+        border-radius: 28px;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        padding: 2rem 2rem 2.5rem 2rem;
+        transition: all 0.2s;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .content-card h1 {
+        font-size: 1.9rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1e293b, #2d3a4e);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        border-left: 6px solid #3b82f6;
+        padding-left: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .content-card h2 {
+        font-size: 1.6rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+        color: #0f172a;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.4rem;
+      }
+
+      .content-card h3 {
+        font-size: 1.3rem;
+        margin: 1.2rem 0 0.8rem 0;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .content-card p {
+        margin-bottom: 1rem;
+        color: #334155;
+      }
+
+      .content-card table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.5rem 0;
+        font-size: 0.9rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+
+      .content-card th,
+      .content-card td {
+        border: 1px solid #e2e8f0;
+        padding: 12px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .content-card th {
+        background-color: #f1f5f9;
+        font-weight: 600;
+        color: #0c4a6e;
+      }
+
+      .content-card tr:nth-child(even) {
+        background-color: #fefce8;
+      }
+
+      .badge {
+        background: #eef2ff;
+        color: #1e40af;
+        padding: 4px 12px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+      }
+
+      .info-box {
+        background: #fef9e3;
+        border-left: 5px solid #f59e0b;
+        padding: 1rem 1.2rem;
+        border-radius: 20px;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 2.5rem;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 1.5rem;
+      }
+
+      @media (max-width: 768px) {
+        aside {
+          width: 100%;
+          height: auto;
+          position: relative;
+          top: 0;
+        }
+        .menu {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 0 1rem 1rem 1rem;
+        }
+        .menu li {
+          flex: 1 0 auto;
+        }
+        .menu button {
+          justify-content: center;
+          text-align: center;
+          padding: 0.6rem 0.8rem;
+          font-size: 0.8rem;
+        }
+        main {
+          padding: 1.5rem;
+        }
+        .content-card {
+          padding: 1.2rem;
+        }
+      }
+
+      /* 滾動條美化 */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #eef2ff;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <aside>
+        <div class="logo-area">
+          <h2>🌊 匯璽</h2>
+          <p>CULLINAN WEST · 南昌站上蓋</p>
+        </div>
+        <ul class="menu" id="navMenu">
+          <li><button data-section="core">📌 核心資料速覽</button></li>
+          <li><button data-section="transport">🚇 交通樞紐</button></li>
+          <li><button data-section="size">🏙️ 屋苑規模 & 單位詳情</button></li>
+          <li><button data-section="club">🏊 五星級會所</button></li>
+          <li><button data-section="vwalk">🛍️ 基座商場 V Walk</button></li>
+          <li><button data-section="school">📚 校網資料</button></li>
+          <li><button data-section="fee">💰 管理費及費用參考</button></li>
+          <li>
+            <button data-section="summary">📊 總結 (優點・考慮點)</button>
+          </li>
+          <li><button data-section="faq">❓ 常見問題 (FAQ)</button></li>
+        </ul>
+      </aside>
+
+      <main id="mainContent">
+        <!-- 所有 Section 預設隱藏，由 JS 控制顯示，預設顯示核心資料 -->
+        <div id="section-core" class="content-card section">
+          <h1>📌 匯璽核心資料速覽</h1>
+          <table>
+            <tr>
+              <th style="width: 35%">項目</th>
+              <th>詳情</th>
+            </tr>
+            <tr>
+              <td>地址</td>
+              <td>九龍深水埗深旺道28號 (南昌站上蓋)</td>
+            </tr>
+            <tr>
+              <td>發展商</td>
+              <td>新鴻基地產、港鐵公司</td>
+            </tr>
+            <tr>
+              <td>座數</td>
+              <td>14座 (7座高座 + 7座低座)</td>
+            </tr>
+            <tr>
+              <td>單位總數</td>
+              <td>約3,410伙</td>
+            </tr>
+            <tr>
+              <td>實用面積</td>
+              <td>267 – 2,171 平方呎</td>
+            </tr>
+            <tr>
+              <td>間隔</td>
+              <td>開放式 · 1房 · 2房 · 3房 · 4房</td>
+            </tr>
+            <tr>
+              <td>預計落成年份</td>
+              <td>2017年12月至2019年 (分期入伙)</td>
+            </tr>
+            <tr>
+              <td>小學校網</td>
+              <td>40校網</td>
+            </tr>
+            <tr>
+              <td>中學校網</td>
+              <td>深水埗區</td>
+            </tr>
+            <tr>
+              <td>管理公司</td>
+              <td>帝譽服務有限公司</td>
+            </tr>
+          </table>
+          <div class="info-box">
+            💎
+            匯璽為西南九龍地標級住宅，坐擁東涌線及屯馬線雙鐵交匯優勢，物業與南昌站無縫連接。
+          </div>
+        </div>
+
+        <div id="section-transport" class="content-card section">
+          <h1>🚇 交通樞紐 · 雙鐵交匯</h1>
+          <p>
+            <span class="badge">港鐵南昌站上蓋</span>
+            <span class="badge">零距離步程</span>
+          </p>
+          <p>
+            匯璽位於港鐵南昌站上蓋，經室內行人通道直達車站大堂，真正「零距離」步程。南昌站為<b>東涌線</b>與<b>屯馬線</b>交匯站，四通八達：
+          </p>
+          <ul style="margin-left: 1.8rem; margin-bottom: 1rem">
+            <li>🚄 2站直達香港站（中環）、柯士甸站（高鐵西九龍站）</li>
+            <li>🚆 約4分鐘車程直達高鐵香港西九龍站</li>
+            <li>🚌 鄰近深旺道多條巴士及小巴路線，覆蓋港九新界</li>
+          </ul>
+          <p>
+            無論往返機場、九龍東、新界西或過境內地，效率極高，深受專業人士及內地專才喜愛。
+          </p>
+        </div>
+
+        <div id="section-size" class="content-card section">
+          <h1>🏙️ 屋苑規模與單位詳情</h1>
+          <h2>📌 分期概覽</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>期數</th>
+                <th>名稱</th>
+                <th>高座</th>
+                <th>低座</th>
+                <th>單位總數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第1期</td>
+                <td>匯璽I</td>
+                <td>第1、2座</td>
+                <td>星鑽匯、月鑽匯、天鑽匯、海鑽匯</td>
+                <td>約1,050伙</td>
+              </tr>
+              <tr>
+                <td>第2期</td>
+                <td>匯璽II</td>
+                <td>第3、5座</td>
+                <td>—</td>
+                <td>約1,180伙</td>
+              </tr>
+              <tr>
+                <td>第3期</td>
+                <td>匯璽III</td>
+                <td>第6、7、8座</td>
+                <td>皇鑽匯、彗鑽匯</td>
+                <td>約1,180伙</td>
+              </tr>
+            </tbody>
+          </table>
+          <h2>📐 高座與低座對比</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>物業類型</th>
+                <th>座數名稱</th>
+                <th>實用面積 (呎)</th>
+                <th>戶型 / 特色</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>高座大廈</td>
+                <td>第1,2,3,5,6,7,8座</td>
+                <td>約267 – 1,503呎</td>
+                <td>開放式至4房；開放式廚房(細單位) 或 獨立廚房(大單位)</td>
+              </tr>
+              <tr>
+                <td>低座大樓</td>
+                <td>天鑽匯、月鑽匯、星鑽匯、日鑽匯、海鑽匯、皇鑽匯、彗鑽匯</td>
+                <td>約1,624 – 1,977呎</td>
+                <td>3房(連雙套房)、4房；獨立廚房，每層僅2伙，私隱度極高</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            🌟
+            景觀特色：臨海而建，西南方高層可享無遮擋維港海景；部分遠眺山景或西九龍都市景觀。
+          </p>
+        </div>
+
+        <div id="section-club" class="content-card section">
+          <h1>🏊 五星級會所「Club Brio」&「Club Orlov」</h1>
+          <p>總面積超過18萬平方呎，雙會所設計，媲美星級度假村。</p>
+          <div class="grid-2">
+            <div
+              style="background: #eef2ff; padding: 1rem; border-radius: 1.5rem"
+            >
+              <h3>🏆 Club Brio</h3>
+              <ul style="margin-left: 1.2rem">
+                <li>50米室外成人泳池 + 25米兒童泳池</li>
+                <li>健身室、拳擊擂台、瑜伽場地</li>
+                <li>「球匯競技場」(羽毛球/籃球場)</li>
+                <li>宴會廳、7個燒烤場、卡拉OK室</li>
+                <li>兒童遊戲室、室內運動場</li>
+              </ul>
+            </div>
+            <div
+              style="background: #fef3c7; padding: 1rem; border-radius: 1.5rem"
+            >
+              <h3>✨ Club Orlov</h3>
+              <ul style="margin-left: 1.2rem">
+                <li>健身室、桌球室、宴會廚房</li>
+                <li>美容中心、鋼琴房、VR遊戲室</li>
+                <li>小型咖啡店，部分區域擁維港海景</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            園林及綠化空間超過145,000平方呎，空中花園約11,447平方呎，營造舒適生活氛圍。
+          </p>
+        </div>
+
+        <div id="section-vwalk" class="content-card section">
+          <h1>🛍️ 基座商場「V Walk」</h1>
+          <p>
+            面積近30萬平方呎，2019年7月開業，為南昌站首個大型旗艦商場，共兩層，約150間商舖。
+          </p>
+          <ul>
+            <li>🥘 逾35間人氣食肆：涵蓋中、西、日、韓、東南亞菜系</li>
+            <li>🛒 大型超市 (Market Place) 、潮流服裝、美容化妝、鐘錶珠寶</li>
+            <li>🎬 配備頂尖影音系統的戲院</li>
+            <li>🏫 朗思國際幼稚園，方便住戶子女就學</li>
+          </ul>
+          <p>
+            商場經室內天橋及通道連接南昌站及周邊住宅，購物、飲食、娛樂一站式滿足。
+          </p>
+        </div>
+
+        <div id="section-school" class="content-card section">
+          <h1>📚 校網資料</h1>
+          <p>
+            <span class="badge">小學：40校網</span>
+            <span class="badge">中學：深水埗區</span>
+          </p>
+          <h3>🏫 區內名校（部分）</h3>
+          <ul>
+            <li>荔枝角天主教小學</li>
+            <li>中華基督教會協和小學（長沙灣）</li>
+            <li>英華書院（直資）</li>
+            <li>聖瑪加利男女英文中小學</li>
+            <li>官立嘉道理爵士中學（西九龍）</li>
+          </ul>
+          <p>匯璽亦鄰近多間國際學校及幼稚園，為家庭提供優質教育選擇。</p>
+        </div>
+
+        <div id="section-fee" class="content-card section">
+          <h1>💰 管理費及其他費用參考</h1>
+          <table>
+            <tr>
+              <th>項目</th>
+              <th>參考詳情</th>
+            </tr>
+            <tr>
+              <td>管理費</td>
+              <td>約每平方呎 HK$4.5<br />例：400呎單位每月約 HK$1,800</td>
+            </tr>
+            <tr>
+              <td>車位買賣/租賃</td>
+              <td>
+                匯璽設有停車場，車位可經地產代理或管理處查詢，租金約
+                $5,000-6,500/月 (視乎位置)
+              </td>
+            </tr>
+            <tr>
+              <td>差餉及地租</td>
+              <td>
+                按政府估值每年調整，一般每月約 $1,500-$3,000 (視乎單位面積)
+              </td>
+            </tr>
+          </table>
+          <div class="info-box">
+            💡
+            大單位住戶需留意管理費開支，但豪華會所及酒店級管理對生活質素提升明顯。
+          </div>
+        </div>
+
+        <div id="section-summary" class="content-card section">
+          <h1>📊 匯璽優點與考慮點</h1>
+          <div class="grid-2">
+            <div
+              style="background: #e6f7e6; padding: 1rem; border-radius: 1.2rem"
+            >
+              <h3>✅ 優點</h3>
+              <ul>
+                <li>🚄 南昌站雙鐵 + 高鐵無敵交通</li>
+                <li>🛍️ 自設V Walk商場，生活便利</li>
+                <li>🏋️ 雙會所 + 超大園林，配套頂級</li>
+                <li>🏙️ 多元化間隔 (開放式至四房)</li>
+                <li>🌟 新鴻基品牌信心保證</li>
+              </ul>
+            </div>
+            <div
+              style="background: #ffe6e5; padding: 1rem; border-radius: 1.2rem"
+            >
+              <h3>⚠️ 考慮點</h3>
+              <ul>
+                <li>
+                  周邊社區配套仍在發展中，傳統街市需步行至深水埗 (約10-15分鐘)
+                </li>
+                <li>毗鄰南昌邨及富昌邨，部分買家對環境有個別考量</li>
+                <li>面向深旺道/西九龍公路低層或有交通噪音</li>
+                <li>管理費水平屬豪宅級別</li>
+                <li>部分單位實用率相對緊湊</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            匯璽深受年輕專業人士、中產家庭及內地專才追捧，租務市場活躍，租金回報表現理想。
+          </p>
+        </div>
+
+        <div id="section-faq" class="content-card section">
+          <h1>❓ 常見問題 (FAQ)</h1>
+          <div style="margin-top: 1rem">
+            <h3>Q1. 匯璽的入伙日期是什麼時候？</h3>
+            <p>
+              匯璽分階段入伙：第一期於2017年12月開始，整個項目於2019年全部完成，樓齡極新。
+            </p>
+
+            <h3>Q2. 匯璽附近有什麼康樂設施？</h3>
+            <p>
+              除了私人會所，鄰近通州街公園、南昌公園及北河街體育館，提供球場、健身室及公共遊樂空間。
+            </p>
+
+            <h3>Q3. 匯璽的單位有露台嗎？</h3>
+            <p>
+              <strong>有</strong
+              >。所有單位均設有露台，部分單位另設工作平台或窗台，增加實用空間。
+            </p>
+
+            <h3>Q4. 匯璽的租金回報如何？</h3>
+            <p>
+              交通便利，深受專才歡迎。近期一個實用417呎2房單位月租可達HK$30,000，租金回報率約2.7厘，租盤流轉快速。
+            </p>
+
+            <h3>Q5. 匯璽的居民主要是什麼類型？</h3>
+            <p>
+              高收入的年輕專業人士、核心家庭及內地專才為主，形成年輕活力的中產社區氛圍。
+            </p>
+
+            <h3>Q6. 有沒有穿梭巴士或額外交通接駁？</h3>
+            <p>
+              南昌站本身為大型交通樞紐，周邊有多條專線小巴及巴士直達港九新界，日常出行無需依賴住客穿梭巴士。
+            </p>
+
+            <h3>Q7. 停車場是否足夠？月租約多少？</h3>
+            <p>
+              匯璽設有多層停車場，車位充足。月租約$5,000至$6,500，買賣價格可向地產代理查詢。
+            </p>
+          </div>
+          <div class="info-box" style="margin-top: 1rem">
+            📍
+            以上資料整合自官方公開資訊及市場數據，僅供參考，一切以發展商最新公布及買賣合約為準。
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // 獲取所有 section 元素和菜單按鈕
+      const sections = document.querySelectorAll(".section");
+      const navButtons = document.querySelectorAll(".menu button");
+
+      // 隱藏所有 section 的函數
+      function hideAllSections() {
+        sections.forEach((section) => {
+          section.style.display = "none";
+        });
+      }
+
+      // 移除所有按鈕 active 樣式
+      function removeActiveClass() {
+        navButtons.forEach((btn) => {
+          btn.classList.remove("active");
+        });
+      }
+
+      // 顯示特定 section (根據 id)
+      function showSection(sectionId) {
+        hideAllSections();
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) {
+          activeSection.style.display = "block";
+        } else {
+          // fallback 顯示核心資料
+          const defaultSection = document.getElementById("section-core");
+          if (defaultSection) defaultSection.style.display = "block";
+        }
+      }
+
+      // 設置 active button
+      function setActiveButton(sectionId) {
+        removeActiveClass();
+        // 按鈕上的 data-section 對應的內容 (例如 core -> section-core)
+        const targetKey = sectionId.replace("section-", "");
+        navButtons.forEach((btn) => {
+          if (btn.getAttribute("data-section") === targetKey) {
+            btn.classList.add("active");
+          }
+        });
+      }
+
+      // 初始化顯示: 預設顯示核心資料 (section-core)
+      function initDisplay() {
+        hideAllSections();
+        const defaultSection = document.getElementById("section-core");
+        if (defaultSection) defaultSection.style.display = "block";
+        setActiveButton("core");
+      }
+
+      // 為按鈕綁定事件
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const sectionKey = btn.getAttribute("data-section"); // e.g. 'core'
+          if (sectionKey) {
+            const targetId = `section-${sectionKey}`;
+            showSection(targetId);
+            setActiveButton(sectionKey);
+            // 可選: 滾動到頂部，提升體驗
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+
+      // 啟動頁面
+      initDisplay();
+    </script>
+  </body>
+</html>
